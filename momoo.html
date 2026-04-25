@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Memories ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family: Arial;
+  background: linear-gradient(135deg,#eaa3f3,#ffb3d9);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* LOGIN */
+#loginScreen{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#eaa3f3;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+input{
+  padding:15px;
+  border:none;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  background:#611459;
+  color:white;
+  cursor:pointer;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  width:12px;
+  height:12px;
+  background:#ff2d55;
+  transform:rotate(45deg);
+  animation:fall 4s linear infinite;
+  z-index:999;
+}
+
+.heart::before,
+.heart::after{
+  content:'';
+  position:absolute;
+  width:12px;
+  height:12px;
+  background:#ff2d55;
+  border-radius:50%;
+}
+
+.heart::before{top:-6px;left:0;}
+.heart::after{left:-6px;top:0;}
+
+@keyframes fall{
+  0%{top:-20px;}
+  100%{top:100%;}
+}
+
+/* GALLERY */
+#gallery{
+  display:none;
+  padding:20px;
+}
+
+h2{margin-bottom:20px;color:white;}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;
+}
+
+.card img{
+  width:100%;
+  height:auto;        /* ثابت */
+  object-fit:contain;    /* يظبط الصورة */
+  border-radius:12px;
+  transition:0.3s;
+}
+.card img:hover{
+  transform:scale(1.05);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(2,1fr);
+  gap:10px;
+}
+.card{
+  background:#f5d1ff;
+  border-radius:15px;
+  padding:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <h2>Enter Password ❤️</h2>
+  <input type="password" id="password">
+  <button onclick="login()">Open</button>
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- GALLERY -->
+<div id="gallery">
+  <h2>Our Memories 💖</h2>
+
+  <div class="grid">
+    <div class="card"><img src="Snapchat-277903230.jpg"></div>
+    <div class="card"><img src="Snapchat-399212417.jpg"></div>
+    <div class="card"><img src="Snapchat-1453483259.jpg"></div>
+    <div class="card"><img src="Snapchat-1478470417.jpg"></div>
+    <div class="card"><img src="Snapchat-466317685.jpg"></div>
+    <div class="card"><img src="Snapchat-1491887215.jpg"></div>
+    <div class="card"><img src="Snapchat-1521438714.jpg"></div>
+    <div class="card"><img src="Snapchat-507621244.jpg"></div>
+    <div class="card"><img src="Snapchat-1522633848.jpg"></div>
+    <div class="card"><img src="Snapchat-600833799.jpg"></div>
+    <div class="card"><img src="Snapchat-607176546.jpg"></div>
+    <div class="card"><img src="Snapchat-1549441336.jpg"></div>
+    <div class="card"><img src="Snapchat-1576351047.jpg"></div>
+    <div class="card"><img src="Snapchat-1807471267.jpg"></div>
+    <div class="card"><img src="Snapchat-1004412562.jpg"></div>
+    <div class="card"><img src="Snapchat-1159828767.jpg"></div>
+    <div class="card"><img src="Snapchat-1897697547.jpg"></div>
+    <div class="card"><img src="Snapchat-2007497135.jpg"></div>
+    <div class="card"><img src="Snapchat-1960515399.jpg"></div>
+    <div class="card"><img src="Snapchat-1999714690.jpg"></div>
+    <div class="card"><img src="Snapchat-1360669904.jpg"></div>
+    <div class="card"><img src="Snapchat-1363357261.jpg"></div>
+    <div class="card"><img src="Snapchat-2004432486.jpg"></div>
+    <div class="card"><img src="Snapchat-2145950779.jpg"></div>
+    <div class="card"><img src="Snapchat-2112738790.jpg"></div>
+    <div class="card"><img src="Snapchat-1334352588.jpg"></div>
+    <div class="card"><img src="Snapchat-1363357261.jpg"></div>        
+  </div>
+</div>
+
+<script>
+
+function login(){
+  let pass = document.getElementById("password").value;
+
+  if(pass === "mon"){
+    
+    // hide login
+    document.getElementById("loginScreen").style.display="none";
+    document.getElementById("gallery").style.display="block";
+
+    // hearts
+    startHearts();
+
+    // music (IMPORTANT FIX)
+    let audio = document.getElementById("music");
+    audio.play().catch(()=> {
+      console.log("Autoplay blocked but will play after interaction");
+    });
+
+  }else{
+    alert("Wrong password 😢");
+  }
+}
+
+/* hearts */
+function startHearts(){
+  for(let i=0;i<50;i++){
+    let h=document.createElement("div");
+    h.classList.add("heart");
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(h);
+  }
+}
+
+</script>
+
+</body>
+</html>
